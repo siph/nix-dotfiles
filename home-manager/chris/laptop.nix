@@ -11,7 +11,7 @@
   home = rec {
     username = "chris";
     homeDirectory = "/home/${username}";
-    stateVersion = "23.05";
+    stateVersion = "26.11";
     packages = with pkgs; [
       (nerdfonts.override {fonts = ["JetBrainsMono"];})
     ];

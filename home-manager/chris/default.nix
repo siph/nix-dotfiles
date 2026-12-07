@@ -7,7 +7,7 @@
     username = "chris";
     homeDirectory = "/home/${username}";
     sessionPath = ["/home/${username}/.local/bin"];
-    stateVersion = "23.05";
+    stateVersion = "26.11";
     packages = with pkgs; [
       nerd-fonts.jetbrains-mono
     ];
