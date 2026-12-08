@@ -16,7 +16,7 @@ $env.config = {
         external: {
          enable: true
          max_results: 50
-         completer: { |spans| carapace $spans.0 nushell ...$spans | from json }
+         completer: { |place| carapace $place.command.0 nushell ...$place.command | from json }
         }
     }
     history: {
