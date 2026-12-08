@@ -13,10 +13,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     flake-parts.url = "github:hercules-ci/flake-parts";
-    pre-commit-hooks = {
-      url = "github:cachix/pre-commit-hooks.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     firefox-minima = {
       url = "github:rockofox/firefox-minima";
       flake = false;
@@ -42,7 +38,6 @@
     nixos-generators,
     nixpkgs,
     nixpkgs-stable,
-    pre-commit-hooks,
     treefmt-nix,
     wt-fetch,
     yt-watcher,
@@ -98,7 +93,6 @@
         devShells = {
           default = with pkgs;
             mkShell {
-              inherit (self'.checks.pre-commit-check) shellHook;
               NIX_CONFIG = "experimental-features = nix-command flakes";
               # WARNING: Please! Stop deleting the `pkgs` from `home-manager` and
               # then being confused about the devshell breaking. `home-manager`
@@ -115,16 +109,6 @@
             prettier.enable = true;
             # shellcheck.enable = true;
             # stylish-haskell.enable = true;
-          };
-        };
-
-        checks = {
-          pre-commit-check = pre-commit-hooks.lib.${system}.run {
-            src = ./.;
-            hooks = {
-              treefmt.enable = true;
-              treefmt.package = treefmtWrapper;
-            };
           };
         };
       };
