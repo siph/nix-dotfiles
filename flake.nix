@@ -79,6 +79,8 @@
                 "steam"
                 "steam-original"
                 "steam-run"
+                "unrar"
+                "umu-launcher"
                 "steam-unwrapped"
                 "starsector"
                 "surrealdb"

@@ -1,4 +1,4 @@
-{
+{pkgs, ...}: {
   imports = [
     ./bat
     # ./bottles
@@ -17,5 +17,18 @@
     ./systemctl-tui
     ./tmux
     ./yt-dlp
+  ];
+
+  home.packages = with pkgs; [
+    binwalk
+    gamescope
+    protonplus
+    protontricks
+    sc-controller
+    umu-launcher
+    unrar
+    wineWow64Packages.stable
+    winetricks
+    zstd
   ];
 }
